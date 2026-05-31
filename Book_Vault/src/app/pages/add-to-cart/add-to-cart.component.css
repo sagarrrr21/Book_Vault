@@ -1,0 +1,309 @@
+.bode-page {
+  min-height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.page {
+  width: 100%;
+}
+
+.cart-container {
+  width: 100%;
+  max-width: 650px;
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 16px;
+  box-sizing: border-box;
+}
+
+.library-h3 {
+  width: fit-content;
+  margin: 10px auto 30px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #d1e2ec;
+  background: #555;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: 0.3s ease;
+}
+
+.library-h3:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.viewport {
+  height: 55vh;
+  width: 100%;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 10px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.item-img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.item-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.item-artist {
+  margin: 0;
+  font-size: 14px;
+  color: #777;
+}
+
+.item-price,
+.item-total {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.item-price {
+  color: #2e7d32;
+}
+
+.item-total {
+  color: #1565c0;
+}
+
+.counter-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 6px 0;
+}
+
+.count-display {
+  min-width: 30px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.cart-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #ddd;
+}
+
+.cart-summary p {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.empty {
+  padding: 60px 20px;
+  text-align: center;
+  font-size: 20px;
+  color: #888;
+}
+
+.payment-popup {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 16px;
+  z-index: 1000;
+}
+
+.popup-content {
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+
+  overflow-y: auto;
+
+  background: #fff;
+  padding: 24px;
+  border-radius: 16px;
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+
+  animation: popupFade 0.3s ease;
+}
+
+mat-stepper {
+  margin-top: 20px;
+}
+
+mat-form-field {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.example-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+mat-radio-button {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+}
+
+mat-icon {
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+button[mat-button],
+button[mat-raised-button] {
+  margin-top: 12px;
+}
+
+#toggle-linear {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+div button[matStepperNext],
+div button[mat-raised-button] {
+  width: 100%;
+}
+
+::ng-deep .mat-step-header {
+  overflow: hidden;
+  outline: none;
+  cursor: pointer;
+  margin-bottom: 11px;
+  position: relative;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cod-warning {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 8px;
+
+  background-color: #fff3cd;
+  color: #856404;
+
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.invoice-download {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+}
+
+.invoice-download button {
+  height: 40px;
+  padding: 0 18px;
+  font-size: 14px;
+  border-radius: 8px;
+}
+
+@keyframes popupFade {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 768px) {
+  .bode-page {
+    padding: 10px;
+  }
+
+  .cart-container {
+    padding: 14px;
+  }
+
+  .cart-item {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .item-img {
+    width: 75px;
+    height: 75px;
+  }
+
+  .item-title {
+    font-size: 16px;
+  }
+
+  .counter-container {
+    gap: 8px;
+  }
+
+  .cart-summary {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .cart-summary button {
+    width: 100%;
+  }
+
+  .library-h3 {
+    font-size: 22px;
+    padding: 10px 22px;
+  }
+
+  .popup-content {
+    padding: 18px;
+    border-radius: 12px;
+  }
+
+  mat-radio-button {
+    font-size: 14px;
+  }
+}
+.cart-summary button[mat-raised-button] {
+  width: auto;
+  min-width: 140px;
+  padding: 0 18px;
+  height: 42px;
+  font-size: 14px;
+}

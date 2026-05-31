@@ -1,0 +1,87 @@
+<div
+  class="dashboard-wrapper"
+  [ngStyle]="{ 'background-color': activeColor() }"
+  *ngIf="summary; else loading"
+>
+  <header class="dashboard-header">
+    <h1>Collection Overview</h1>
+  </header>
+
+  <mat-grid-list cols="4" rowHeight="120px" gutterSize="20px">
+    <mat-grid-tile>
+      <mat-card class="stat-card total">
+        <mat-icon>inventory_2</mat-icon>
+
+        <div class="stat-content">
+          <span class="count">{{ summary.total }}</span>
+
+          <span class="label">Total Records</span>
+        </div>
+      </mat-card>
+    </mat-grid-tile>
+
+    <mat-grid-tile>
+      <mat-card class="stat-card owned">
+        <mat-icon>album</mat-icon>
+
+        <div class="stat-content">
+          <span class="count">{{ summary.owned }}</span>
+
+          <span class="label">Owned</span>
+        </div>
+      </mat-card>
+    </mat-grid-tile>
+
+    <mat-grid-tile>
+      <mat-card class="stat-card wishlist">
+        <mat-icon>auto_awesome</mat-icon>
+
+        <div class="stat-content">
+          <span class="count">{{ summary.wishlist }}</span>
+
+          <span class="label">Wishlist</span>
+        </div>
+      </mat-card>
+    </mat-grid-tile>
+
+    <mat-grid-tile>
+      <mat-card class="stat-card sold">
+        <mat-icon>monetization_on</mat-icon>
+
+        <div class="stat-content">
+          <span class="count">{{ summary.sold }}</span>
+
+          <span class="label">Sold</span>
+        </div>
+      </mat-card>
+    </mat-grid-tile>
+  </mat-grid-list>
+
+  <div class="charts-container">
+    <mat-card class="chart-box">
+      <mat-card-header>
+        <mat-card-title>Genre</mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        <canvas #genreCanvas></canvas>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="chart-box">
+      <mat-card-header>
+        <mat-card-title>Stock Status</mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        <canvas #statusCanvas></canvas>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+
+<ng-template #loading>
+  <div class="loading-spinner">
+    <p>Calculating collection data...</p>
+  </div>
+</ng-template>

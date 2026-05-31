@@ -1,0 +1,60 @@
+<div class="auth-container">
+  <h1>Welcome Back</h1>
+  <p>Please enter your details</p>
+
+  <form [formGroup]="loginForm" (ngSubmit)="login()">
+    <label for="email">Email</label>
+
+    <input
+      type="email"
+      formControlName="email"
+      maxlength="50"
+      pattern="^\S{8,20}$"
+      placeholder="Enter Your Email"
+    />
+
+    <div *ngIf="emailRef?.touched && emailRef?.invalid">
+      <p *ngIf="emailRef?.errors?.['required']" [ngStyle]="{ color: 'red', margin: '1px' }">
+        Email is required
+      </p>
+      <p *ngIf="emailRef?.errors?.['email']" [ngStyle]="{ color: 'red', margin: '1px' }">
+        Enter valid email
+      </p>
+    </div>
+    <label for="password">Password</label>
+    <i
+      type="button"
+      class="toggle-password"
+      (click)="showPassword = !showPassword"
+      [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+    >
+      <mat-icon>
+        {{ showPassword ? 'visibility_off' : 'visibility' }}
+      </mat-icon>
+    </i>
+    <input
+      maxlength="40"
+      [type]="showPassword ? 'text' : 'password'"
+      formControlName="password"
+      placeholder="Enter your password"
+    />
+
+    <div *ngIf="passwordRef?.touched && passwordRef?.invalid">
+      <p *ngIf="passwordRef?.errors?.['required']" [ngStyle]="{ color: 'red', margin: '1px' }">
+        Password is required
+      </p>
+    </div>
+
+    <button type="submit" [disabled]="loginForm.invalid">Login</button>
+  </form>
+
+  <p>
+    Don't have an account?
+    <a (click)="goToRegister()">Register</a>
+    /
+    <a (click)="goToAdminRoute()">Admin user</a>
+  </p>
+  <p>
+    <a (click)="ForgetPassword()">Forget Password</a>
+  </p>
+</div>

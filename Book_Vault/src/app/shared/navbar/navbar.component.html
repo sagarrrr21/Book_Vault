@@ -1,0 +1,86 @@
+<mat-toolbar class="toolbar" [style.backgroundColor]="color()"
+  ><div class="brand" (click)="navigateToComponent()">
+    <img
+      src="https://img.freepik.com/premium-vector/open-book-icon-open-book-logo-with-white-background_1153029-87.jpg"
+      alt="Logo"
+    />
+    <span class="app-title">Book Vault</span>
+  </div>
+
+  <span class="spacer"></span>
+  <nav class="nav-links">
+    @if (isAdmin() || isSubAdmin()) {
+      <a
+        mat-button
+        routerLink="/dashboard"
+        routerLinkActive="active-link"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        <mat-icon>home</mat-icon>
+        <span>Dashboard</span>
+      </a>
+    }
+
+    <a mat-button routerLink="/collections" routerLinkActive="active-link">
+      <mat-icon>store</mat-icon>
+
+      <span>
+        {{ isAdmin() || isSubAdmin() ? 'Collections' : 'Explore' }}
+      </span>
+    </a>
+
+    @if (!isAdmin() && !isSubAdmin()) {
+      <a mat-button routerLink="/user-collection" routerLinkActive="active-link">
+        <mat-icon>book</mat-icon>
+        <span>Your Wishlist</span>
+      </a>
+    }
+  </nav>
+
+  <span class="spacer"></span>
+
+  <div class="user-section">
+    <span class="username"> Hi, {{ username() | titlecase }} </span>
+
+    <button mat-icon-button [matMenuTriggerFor]="userMenu" class="user-btn">
+      <mat-icon class="user-icon">account_circle</mat-icon>
+    </button>
+
+    @if (!isAdmin() && !isSubAdmin()) {
+      <button
+        mat-icon-button
+        routerLink="/addtocart"
+        routerLinkActive="active-link"
+        [matBadge]="cartTotal()"
+        matBadgePosition="above after"
+        matBadgeColor="warn"
+        class="cart-btn"
+      >
+        <mat-icon>shopping_cart</mat-icon>
+      </button>
+    }
+    <mat-menu #userMenu="matMenu">
+      <button mat-menu-item [matMenuTriggerFor]="themesMenu">
+        <mat-icon>palette</mat-icon>
+        <span>Themes</span>
+      </button>
+      <mat-divider></mat-divider>
+      <button mat-menu-item (click)="logout()" class="logout-item">
+        <mat-icon>exit_to_app</mat-icon>
+        <span>Sign out</span>
+      </button>
+    </mat-menu>
+
+    <mat-menu #themesMenu="matMenu">
+      @for (theme of themes(); track theme.id) {
+        <button
+          mat-menu-item
+          (click)="changeTheme(theme.id)"
+          [class.active-theme]="theme.name === selectedColor"
+        >
+          {{ theme.name }}
+        </button>
+      }
+    </mat-menu>
+  </div>
+</mat-toolbar>

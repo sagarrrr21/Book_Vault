@@ -1,0 +1,44 @@
+.not-found {
+  height: 94.7vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #ffffff;
+  text-align: center;
+  padding: 20px;
+}
+
+.not-found h1 {
+  font-size: 72px;
+  margin-bottom: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.not-found p {
+  font-size: 18px;
+  margin-top: 40px;
+  margin-bottom: 25px;
+  color: #cbd5f5;
+}
+
+.not-found a {
+  text-decoration: none;
+  padding: 10px 20px;
+  background-color: #3b82f6;
+  color: #fff;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.not-found a:hover {
+  background-color: #2563eb;
+  transform: translateY(-2px);
+}
+
+.not-found a:active {
+  transform: scale(0.95);
+}

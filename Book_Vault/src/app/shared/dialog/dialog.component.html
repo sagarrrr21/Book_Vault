@@ -1,0 +1,18 @@
+<h3 mat-dialog-title>{{ data.title }}</h3>
+<mat-dialog-content> {{ data.message }} </mat-dialog-content>
+<mat-dialog-actions class="flex gap-4">
+  <button
+    (click)="resolveFalse()"
+    class="w-[55px] h-[25px] rounded shadow cursor-pointer"
+    mat-dialog-close
+  >
+    Cancel
+  </button>
+  <button
+    (click)="resolveTrue()"
+    class="w-[55px] h-[25px] rounded shadow bg-(--primary-color) text-white cursor-pointer"
+    [mat-dialog-close]="true"
+  >
+    Confirm
+  </button>
+</mat-dialog-actions>

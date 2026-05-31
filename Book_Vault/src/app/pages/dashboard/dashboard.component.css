@@ -1,0 +1,111 @@
+.dashboard-wrapper {
+  padding: 20px;
+  transition: background-color 0.3s ease;
+}
+
+.dashboard-header {
+  margin-bottom: 2rem;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #7780b1;
+}
+
+.stat-card {
+  width: 100%;
+  height: 97%;
+  min-height: 100px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 1rem;
+  gap: 1rem;
+  transition: 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+}
+
+.stat-card mat-icon {
+  padding: 10px;
+  border-radius: 50%;
+  font-size: 22px;
+  width: 22px;
+  height: 22px;
+}
+
+.count {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #2b3674;
+}
+
+.label {
+  font-size: 0.85rem;
+  color: #a3aed0;
+  text-transform: uppercase;
+  margin: 4px;
+}
+
+.stat-card.total mat-icon {
+  color: #3f51b5;
+  background: rgba(63, 81, 181, 0.1);
+}
+
+.stat-card.owned mat-icon {
+  color: #4caf50;
+  background: rgba(76, 175, 80, 0.1);
+}
+
+.stat-card.wishlist mat-icon {
+  color: #ffc107;
+  background: rgba(255, 193, 7, 0.1);
+}
+
+.stat-card.sold mat-icon {
+  color: #f44336;
+  background: rgba(244, 67, 54, 0.1);
+}
+
+.charts-container {
+  margin: 3rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.chart-box {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  padding: 1.5rem;
+}
+
+.chart-box mat-card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2b3674;
+  margin-bottom: 1rem;
+}
+
+.chart-box canvas {
+  width: 100% !important;
+  height: 550px !important;
+}
+
+@media (max-width: 900px) {
+  .charts-container {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-wrapper {
+    padding: 20px;
+  }
+}

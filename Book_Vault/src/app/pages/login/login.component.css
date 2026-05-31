@@ -1,0 +1,103 @@
+.auth-container {
+  width: 100%;
+  max-width: 380px;
+  margin: 60px auto;
+  padding: 30px 30px;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.auth-container img {
+  width: 70px;
+  margin-bottom: 15px;
+}
+
+.auth-container h1 {
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.auth-container input {
+  width: 80%;
+  padding: 10px 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: 0.3s;
+  font-size: 14px;
+}
+.auth-container input:focus {
+  border-color: #3f51b5;
+  box-shadow: 0 0 5px rgba(63, 81, 181, 0.3);
+}
+mat-label {
+  display: block;
+  text-align: left;
+  margin-left: 30px;
+  margin-top: 10px;
+  font-weight: 350;
+}
+label {
+  display: block;
+  text-align: left;
+  margin-left: 30px;
+  margin-top: 10px;
+  font-weight: 350;
+}
+.auth-container button {
+  width: 50%;
+  padding: 10px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 8px;
+  background: #3f51b5;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.toggle-password mat-icon {
+  position: absolute;
+  margin-left: 19.6%;
+  margin-top: 18px;
+  font-size: large;
+  color: gray;
+}
+
+.auth-container button:hover {
+  background: #303f9f;
+}
+
+.auth-container p {
+  margin-top: 15px;
+  font-size: 14px;
+  color: #555;
+}
+
+.auth-container a {
+  color: #3f51b5;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.auth-container a:hover {
+  text-decoration: underline;
+}
+
+.auth-container button:disabled {
+  background: #9fa8da;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .auth-container {
+    margin: 30px 15px;
+    padding: 20px;
+  }
+}

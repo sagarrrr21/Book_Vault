@@ -1,0 +1,42 @@
+<div class="container" [ngStyle]="{ 'background-color': backgroundColor() }">
+  @if (records() && records().length > 0) {
+    <div class="grid">
+      @for (record of records(); track record.id) {
+        <div class="card">
+          <img [src]="record.imgSrc" [alt]="record.title || 'record-image'" />
+
+          <button (click)="addToCart(record.id)" class="add-to-cart">
+            <mat-icon>add_shopping_cart</mat-icon>
+          </button>
+          <button matButton="" (click)="toggleSummary(record.id)"><mat-icon>list</mat-icon></button>
+          <div class="summary-popup" *ngIf="selectedSummaryId() === record.id">
+            @if (selectedSummaryId() === record.id) {
+              <div class="summary-section">
+                <textarea class="summary" [value]="summary()" readonly></textarea>
+              </div>
+            }
+          </div>
+          <button
+            *ngIf="!selectedSummaryId()"
+            (click)="deleteFromWishlist(record.id)"
+            class="delete-from-cart"
+          >
+            <mat-icon>delete</mat-icon>
+          </button>
+          <p class="price">Price : ${{ record.price }}</p>
+          <div class="star-rating">
+            @for (star of [1, 2, 3, 4, 5]; track star) {
+              <mat-icon class="star-icon">
+                {{ star <= getAverageRating(record.reviews) ? 'star' : 'star_border' }}
+              </mat-icon>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  } @else if (records() && records().length === 0) {
+    <h1 class="empty-state">There are no items.</h1>
+  } @else {
+    <div class="loader">Fetching your Records...</div>
+  }
+</div>

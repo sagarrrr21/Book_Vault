@@ -1,0 +1,79 @@
+<div class="auth-container">
+  <h1>Create Account</h1>
+
+  <form #formRef="ngForm">
+    <label for="name">Name</label>
+    <input
+      [(ngModel)]="userData.name"
+      name="name"
+      placeholder="Ex: jhon doe"
+      maxlength="40"
+      required
+      #nameRef="ngModel"
+    />
+
+    <div *ngIf="nameRef.touched && nameRef.invalid">
+      <p *ngIf="nameRef.errors?.['required']" [ngStyle]="{ color: 'red', margin: '1px' }">
+        Name is required
+      </p>
+    </div>
+
+    <label for="email">Email</label>
+    <input
+      [(ngModel)]="userData.email"
+      name="email"
+      type="text"
+      placeholder="abc@gmail.com"
+      required
+      minlength="6"
+      pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$"
+      maxlength="40"
+      #emailRef="ngModel"
+    />
+    <div *ngIf="emailRef.touched && emailRef.invalid">
+      <p *ngIf="emailRef.errors?.['required']" [ngStyle]="{ color: 'red', margin: '1px' }">
+        Email is required
+      </p>
+      <p *ngIf="emailRef.errors?.['pattern']" [ngStyle]="{ color: 'red', margin: '1px' }">
+        Please Enter Valid Email
+      </p>
+    </div>
+
+    <label for="password">Password</label>
+    <input
+      [(ngModel)]="userData.password"
+      name="password"
+      type="password"
+      placeholder="Abc@21"
+      required
+      pattern="^\S{8,20}$"
+      minlength="8"
+      maxlength="40"
+      #passwordRef="ngModel"
+    />
+    <div *ngIf="passwordRef.touched && passwordRef.invalid">
+      <p *ngIf="passwordRef.errors?.['required']" [ngStyle]="{ color: 'red', margin: '1px' }">
+        Password is required
+      </p>
+      <p *ngIf="passwordRef.errors?.['pattern']" [ngStyle]="{ color: 'red', margin: '1px' }">
+        Please Enter Valid Password
+      </p>
+    </div>
+
+    <form [formGroup]="RoleTypeForm">
+      <mat-radio-group class="radio-btn" formControlName="role">
+        <mat-radio-button value="user">User</mat-radio-button>
+        <mat-radio-button value="subAdmin">Sub admin</mat-radio-button>
+      </mat-radio-group>
+    </form>
+
+    <button (click)="register()" [disabled]="formRef.invalid || RoleTypeForm.invalid">
+      Register
+    </button>
+  </form>
+
+  <p>
+    Already have an account?
+    <a (click)="goToLogin()">Login</a>
+  </p>
+</div>

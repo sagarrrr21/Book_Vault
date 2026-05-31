@@ -1,0 +1,204 @@
+<div class="bode-page" [ngStyle]="{ 'background-color': backgroundColor() }">
+  <div class="page">
+    <mat-card class="cart-container">
+      <div *ngIf="showInvoiceButton" class="invoice-download">
+        <button mat-raised-button color="accent" (click)="downloadInvoice()">
+          Download Invoice
+        </button>
+      </div>
+      <h1 class="library-h3">Your Cart</h1>
+
+      <cdk-virtual-scroll-viewport itemSize="120" class="viewport">
+        <div *ngIf="carts().length > 0; else emptyState">
+          <div class="cart-item" *ngFor="let book of carts()">
+            <img class="item-img" [src]="book.imgSrc" [alt]="book.title" />
+
+            <div class="item-details">
+              <p class="item-title">
+                {{ book.title }}
+              </p>
+              <p class="item-artist">
+                {{ book.artist }}
+              </p>
+              <div class="counter-container">
+                <button mat-mini-fab color="primary" (click)="removeBookQuantity(book.recordId)">
+                  <mat-icon>remove</mat-icon>
+                </button>
+
+                <span class="count-display">
+                  {{ book.quantity }}
+                </span>
+
+                <button mat-mini-fab color="primary" (click)="addBookQuantity(book.recordId)">
+                  <mat-icon>add</mat-icon>
+                </button>
+              </div>
+
+              <p class="item-price">Price: ${{ book.price }}</p>
+
+              <p class="item-total">Total: ${{ +book.price * book.quantity }}</p>
+            </div>
+
+            <button mat-icon-button color="warn" (click)="deleteCard(book.recordId)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+        </div>
+
+        <ng-template #emptyState>
+          <h2 class="empty">Your cart is empty</h2>
+        </ng-template>
+      </cdk-virtual-scroll-viewport>
+      <div class="cart-summary">
+        <p>Total: ${{ total() }}</p>
+        <button mat-raised-button color="primary" (click)="toggleMakePaymentPopup()">
+          Make Payment
+        </button>
+      </div>
+    </mat-card>
+    <div class="payment-popup" *ngIf="showMakePaymentStepper">
+      <div class="popup-content">
+        <button matButton="elevated" (click)="toggleMakePaymentPopup()" id="toggle-linear">
+          Cancel Payment
+        </button>
+
+        <mat-stepper #stepper>
+          <mat-step [stepControl]="PersonalDetailForm">
+            <form [formGroup]="PersonalDetailForm">
+              <ng-template matStepLabel>Fill Out Your Info</ng-template>
+
+              <mat-form-field>
+                <mat-label>Name</mat-label>
+                <input matInput formControlName="name" required maxlength="40" />
+              </mat-form-field>
+
+              <mat-form-field>
+                <mat-label>Email</mat-label>
+
+                <input matInput formControlName="email" maxlength="50" />
+
+                <mat-error *ngIf="PersonalDetailForm.controls.email.hasError('required')">
+                  Email is required
+                </mat-error>
+
+                <mat-error *ngIf="PersonalDetailForm.controls.email.hasError('email')">
+                  Enter valid email
+                </mat-error>
+              </mat-form-field>
+
+              <mat-form-field>
+                <mat-label>Phone Number</mat-label>
+
+                <input matInput formControlName="phoneNumber" maxlength="10" />
+
+                <mat-error *ngIf="PersonalDetailForm.controls.phoneNumber.hasError('required')">
+                  Phone number is required
+                </mat-error>
+
+                <mat-error *ngIf="PersonalDetailForm.controls.phoneNumber.hasError('pattern')">
+                  Enter valid 10 digit number
+                </mat-error>
+              </mat-form-field>
+
+              <mat-form-field>
+                <mat-label>Address</mat-label>
+                <input matInput formControlName="address" required maxlength="50" />
+              </mat-form-field>
+
+              <div>
+                <button matButton matStepperNext [disabled]="PersonalDetailForm.invalid">
+                  Next
+                </button>
+              </div>
+            </form>
+          </mat-step>
+
+          <mat-step [stepControl]="PaymentTypeForm">
+            <form [formGroup]="PaymentTypeForm">
+              <ng-template matStepLabel>Payment Methods</ng-template>
+
+              <mat-radio-group
+                class="example-section"
+                formControlName="paymentMethod"
+                (change)="showRadio()"
+              >
+                <mat-radio-button value="card">
+                  <mat-icon>credit_card</mat-icon>
+                  Card
+                </mat-radio-button>
+
+                <br />
+
+                <mat-radio-button value="cod">
+                  <mat-icon>delivery_dining</mat-icon>
+                  Cash on Delivery
+                </mat-radio-button>
+              </mat-radio-group>
+              <div class="cod-warning" *ngIf="PaymentTypeForm.value.paymentMethod === 'cod'">
+                ₹50 extra charges will be applied for Cash on Delivery.
+              </div>
+
+              <div>
+                <button
+                  *ngIf="PaymentTypeForm.value.paymentMethod === 'card'"
+                  matButton
+                  matStepperNext
+                >
+                  Next
+                </button>
+
+                <button
+                  type="button"
+                  *ngIf="PaymentTypeForm.value.paymentMethod === 'cod'"
+                  matButton
+                  (click)="makePayment()"
+                >
+                  Finish
+                </button>
+              </div>
+            </form>
+          </mat-step>
+
+          <mat-step *ngIf="cardPaymentType" [stepControl]="CartDetailForm">
+            <form [formGroup]="CartDetailForm">
+              <ng-template matStepLabel>Card Details</ng-template>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Card Number</mat-label>
+
+                <input matInput formControlName="cardNo" maxlength="12" />
+
+                <mat-error *ngIf="CartDetailForm.controls.cardNo.hasError('required')">
+                  Card number is required
+                </mat-error>
+                <mat-error *ngIf="CartDetailForm.controls.cardNo.hasError('pattern')">
+                  Card number must be 16 digits
+                </mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Card Holder Name</mat-label>
+
+                <input matInput formControlName="cardName" required maxlength="50" />
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>CVV</mat-label>
+
+                <input matInput type="password" formControlName="cvv" maxlength="3" required />
+              </mat-form-field>
+
+              <div>
+                <button matButton matStepperPrevious>Back</button>
+
+                <button type="button" mat-raised-button color="primary" (click)="makePayment()">
+                  Pay Now
+                </button>
+              </div>
+            </form>
+          </mat-step>
+        </mat-stepper>
+      </div>
+    </div>
+  </div>
+</div>

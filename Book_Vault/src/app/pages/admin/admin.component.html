@@ -1,0 +1,39 @@
+<div class="auth-container">
+  <h1>Welcome Back</h1>
+  <p>Please enter your admin details</p>
+
+  <form [formGroup]="adminForm" (ngSubmit)="login()">
+    <label for="email">Email</label>
+
+    <input type="email" maxlength="50" formControlName="email" placeholder="Email" />
+
+    <div *ngIf="emailRef?.touched && emailRef?.invalid">
+      <p *ngIf="emailRef?.errors?.['required']" [ngStyle]="{ color: 'red', margin: '1px' }">
+        Email is required
+      </p>
+
+      <p *ngIf="emailRef?.errors?.['email']" [ngStyle]="{ color: 'red', margin: '1px' }">
+        Enter valid email
+      </p>
+    </div>
+    <label for="password">Password</label>
+
+    <input type="password" formControlName="password" maxlength="25" placeholder="Password" />
+
+    <div *ngIf="passwordRef?.touched && passwordRef?.invalid">
+      <p *ngIf="passwordRef?.errors?.['required']" [ngStyle]="{ color: 'red', margin: '1px' }">
+        Password is required
+      </p>
+    </div>
+
+    <button type="submit">Login</button>
+
+    <br />
+
+    <button type="button" (click)="backToLogin()">Back</button>
+  </form>
+
+  <p>
+    <a (click)="ForgetPassword()">Forget Password</a>
+  </p>
+</div>

@@ -1,0 +1,295 @@
+<div *ngIf="isAdmin()" class="add-item">
+  <button (click)="toggleAddForm()">+</button>
+</div>
+<div class="container" [ngStyle]="{ 'background-color': backgroundColor() }">
+  <div *ngIf="records(); else loading" class="grid">
+    <div *ngFor="let record of records()" class="card">
+      <img [src]="record.imgSrc" [alt]="record.title" class="album-art" />
+
+      <div class="card-info">
+        <h3>{{ record.title | titlecase }}</h3>
+        <p><strong>Artist:</strong> {{ record.artist | titlecase }}</p>
+        <p><strong>Released Year:</strong> {{ record.releaseYear }}</p>
+        <p><strong> Genre :</strong> {{ record.genre }}</p>
+        @if (!isAdmin() && !isSubAdmin()) {
+          <span class="badge" [ngClass]="record.status">
+            {{ record.status | titlecase }}
+          </span>
+        } @else {
+          <span class="badge" [ngClass]="record.condition">
+            {{ record.condition | titlecase }}
+          </span>
+        }
+
+        <span (click)="toggleContributors(record.id)" class="contributors">
+          <mat-icon>account_circle</mat-icon>
+        </span>
+
+        <div *ngIf="isAdmin()">
+          <button class="dustbin-btn" (click)="deleteCard(record.id)">
+            <mat-icon>delete_outline</mat-icon>
+          </button>
+        </div>
+        <div *ngIf="!isAdmin() && !isSubAdmin()" class="action-buttons">
+          <button (click)="updateWishlist(record.id)" class="add-to-wishlist">
+            <mat-icon>
+              {{ record.bookmark ? 'turned_in' : 'turned_in_not' }}
+            </mat-icon>
+          </button>
+
+          <button (click)="addToCart(record.id)" class="add-to-cart">
+            <mat-icon>add_shopping_cart</mat-icon>
+          </button>
+        </div>
+
+        <div class="contributors-popup" *ngIf="activeContributorId === record.id">
+          <div class="popup-box">
+            <h3>Contributors</h3>
+            <button (click)="closeContributors()" class="contributor-close-btn">x</button>
+
+            <div class="contributors-list">
+              <div *ngIf="record.contributors.length > 0; else noContributors">
+                <div *ngFor="let contributor of record.contributors" class="contributor">
+                  <span>{{ contributor }}</span>
+                </div>
+              </div>
+
+              <ng-template #noContributors>
+                <div class="contributor empty">
+                  <span>No Contributors</span>
+                </div>
+              </ng-template>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="toggle-btn" (click)="toggleSummary(record.id)">
+        <mat-icon>list</mat-icon>
+      </button>
+
+      <div class="summary-popup" *ngIf="recordId === record.id && selectedRecord">
+        <button class="close-btn" (click)="toggleSummary(record.id)">close</button>
+
+        <h3>Summary</h3>
+        @if (!isSubAdmin()) {
+          <div class="edit-container">
+            <div class="summary-section">
+              <textarea
+                [(ngModel)]="selectedRecord.summary"
+                class="summary-editor"
+                placeholder="Write a summary"
+              ></textarea>
+            </div>
+            <button (click)="updateSummary(record.id, selectedRecord.summary)">submit</button>
+          </div>
+        } @else {
+          <div class="edit-container">
+            <div class="summary-section">
+              <textarea class="summary-editor">{{ selectedRecord.summary }}</textarea>
+            </div>
+          </div>
+        }
+        <div class="review">
+          <h3>Reviews</h3>
+
+          <div class="star-rating">
+            @for (star of [1, 2, 3, 4, 5]; track star) {
+              <mat-icon class="star-icon clickable" (click)="addReview(record.id, star)">
+                {{ star <= getAverageRating(record.reviews) ? 'star' : 'star_border' }}
+              </mat-icon>
+            }
+          </div>
+
+          <p [ngStyle]="{ margin: '2px' }">
+            Average Rating:
+            {{ getAverageRating(record.reviews) }}/5
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="add-popup" *ngIf="showAddForm">
+      <div class="popup-content">
+        <button class="close-btn" (click)="toggleAddForm()">x</button>
+
+        <h2>Add New Book!</h2>
+
+        <button
+          class="isEditable-btn"
+          mat-raised-button
+          color="primary"
+          (click)="isEditable = !isEditable"
+        >
+          {{ isEditable ? 'Done' : 'Edit' }}
+        </button>
+
+        <mat-stepper linear #stepper>
+          <mat-step [stepControl]="firstFormGroup" [editable]="isEditable">
+            <form [formGroup]="firstFormGroup">
+              <ng-template matStepLabel>Information</ng-template>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Title</mat-label>
+                <input matInput formControlName="title" required />
+                <mat-error *ngIf="firstFormGroup.controls.title.hasError('required')">
+                  Title is required
+                </mat-error>
+
+                <mat-error *ngIf="firstFormGroup.controls.title.hasError('maxlength')">
+                  maximum 50 characters are allowed
+                </mat-error>
+
+                <mat-error *ngIf="firstFormGroup.controls.title.hasError('minlength')">
+                  Minimum 4 characters required
+                </mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Artist Name</mat-label>
+                <input matInput formControlName="artist" required />
+                <mat-error *ngIf="firstFormGroup.controls.artist.hasError('required')">
+                  Artist Name is required
+                </mat-error>
+
+                <mat-error *ngIf="firstFormGroup.controls.artist.hasError('maxlength')">
+                  maximum 50 characters are allowed
+                </mat-error>
+
+                <mat-error *ngIf="firstFormGroup.controls.artist.hasError('minlength')">
+                  Minimum 4 characters required
+                </mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Book URL</mat-label>
+                <input matInput formControlName="imgSrc" required />
+                <mat-error *ngIf="firstFormGroup.controls.imgSrc.hasError('required')">
+                  Image Url is required
+                </mat-error>
+                <mat-error *ngIf="firstFormGroup.controls.imgSrc.hasError('maxlength')">
+                  maximum 200 characters are allowed
+                </mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Price</mat-label>
+                <input matInput formControlName="price" maxlength="10" required />
+                <mat-error *ngIf="firstFormGroup.controls.price.hasError('required')">
+                  price is required
+                </mat-error>
+                <mat-error *ngIf="firstFormGroup.controls.price.hasError('pattern')">
+                  Please Enter Valid Price
+                </mat-error>
+              </mat-form-field>
+
+              <button
+                class="next-btn-firstfrom"
+                mat-raised-button
+                color="primary"
+                matStepperNext
+                [disabled]="firstFormGroup.invalid"
+              >
+                Next
+              </button>
+            </form>
+          </mat-step>
+
+          <mat-step [stepControl]="secondFormGroup" [editable]="isEditable">
+            <form [formGroup]="secondFormGroup">
+              <ng-template matStepLabel>Condition</ng-template>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Genre</mat-label>
+                <input matInput formControlName="genre" [matAutocomplete]="genreAuto" />
+                <mat-autocomplete #genreAuto="matAutocomplete">
+                  @for (option of genreFilteredOptions; track option) {
+                    <mat-option [value]="option">{{ option }}</mat-option>
+                  }
+                </mat-autocomplete>
+                <mat-error *ngIf="secondFormGroup.controls.genre.hasError('required')">
+                  genre is required
+                </mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Release Year</mat-label>
+                <input matInput [matDatepicker]="picker" formControlName="releaseYear" />
+                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Condition</mat-label>
+                <input matInput formControlName="condition" [matAutocomplete]="conditionAuto" />
+                <mat-autocomplete #conditionAuto="matAutocomplete">
+                  @for (option of conditionFilteredOptions; track option) {
+                    <mat-option [value]="option">{{ option }}</mat-option>
+                  }
+                </mat-autocomplete>
+                <mat-error *ngIf="secondFormGroup.controls.condition.hasError('required')">
+                  condition is required
+                </mat-error>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Contributors</mat-label>
+                <input matInput formControlName="contributors" maxlength="50" required />
+                <mat-error *ngIf="secondFormGroup.controls.contributors.hasError('required')">
+                  contributors is required
+                </mat-error>
+              </mat-form-field>
+
+              <button
+                class="next-btn-firstfrom"
+                mat-raised-button
+                color="primary"
+                matStepperNext
+                [disabled]="secondFormGroup.invalid"
+              >
+                Next
+              </button>
+            </form>
+          </mat-step>
+
+          <mat-step [stepControl]="thirdFormGroup" [editable]="isEditable">
+            <form [formGroup]="thirdFormGroup">
+              <ng-template matStepLabel>Summary</ng-template>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Summary</mat-label>
+                <input matInput formControlName="summary" maxlength="100" required />
+                <mat-error *ngIf="thirdFormGroup.controls.summary.hasError('required')">
+                  Please Enter The Summary
+                </mat-error>
+              </mat-form-field>
+
+              <button type="button" mat-raised-button color="primary" matStepperNext>Next</button>
+            </form>
+          </mat-step>
+
+          <mat-step>
+            <ng-template matStepLabel>Done</ng-template>
+            <p>You are now done.</p>
+            <div class="step-actions">
+              <button
+                mat-raised-button
+                color="accent"
+                (click)="addRecord()"
+                [disabled]="
+                  firstFormGroup.invalid || secondFormGroup.invalid || thirdFormGroup.invalid
+                "
+              >
+                Add Book
+              </button>
+            </div>
+          </mat-step>
+        </mat-stepper>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #loading>
+    <div class="loader">Fetching your Records</div>
+  </ng-template>
+</div>

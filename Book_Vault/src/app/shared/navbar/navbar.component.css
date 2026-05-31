@@ -1,0 +1,194 @@
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 72px;
+  padding: 0 24px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.2s ease;
+}
+
+.brand:hover {
+  transform: translateY(-1px);
+}
+
+.brand img {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.app-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-links a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 8px 14px;
+
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  text-decoration: none;
+  text-transform: none;
+
+  transition: all 0.2s ease;
+}
+
+.nav-links a:hover {
+  background: rgba(0, 0, 0, 0.06);
+  transform: translateY(-1px);
+}
+
+.active-link {
+  background: rgba(0, 0, 0, 0.12);
+  font-weight: 600;
+}
+
+.nav-links mat-icon {
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+}
+
+.user-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.username {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.user-btn,
+.cart-btn {
+  width: 42px;
+  height: 42px;
+
+  border-radius: 12px;
+
+  transition: all 0.2s ease;
+}
+
+.user-btn {
+  background: white;
+  border: 2px solid rgb(155, 155, 155);
+}
+
+.user-btn:hover,
+.cart-btn:hover {
+  transform: translateY(-1px);
+}
+
+.user-icon {
+  font-size: 24px;
+}
+
+.active-theme {
+  background-color: rgba(0, 0, 0, 0.08);
+  font-weight: 600;
+}
+
+::ng-deep .mat-mdc-menu-panel {
+  border-radius: 14px !important;
+  overflow: hidden;
+
+  min-width: 180px !important;
+
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.06) !important;
+}
+
+::ng-deep .mat-mdc-menu-content {
+  padding: 6px !important;
+}
+
+::ng-deep .mat-mdc-menu-item {
+  border-radius: 10px;
+  margin-bottom: 4px;
+
+  transition: background-color 0.2s ease;
+}
+
+::ng-deep .mat-mdc-menu-item:hover {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+@media (max-width: 768px) {
+  .toolbar {
+    height: 64px;
+    padding: 0 12px;
+  }
+
+  .app-title,
+  .username,
+  .nav-links span {
+    display: none;
+  }
+
+  .nav-links a {
+    width: 42px;
+    height: 42px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .nav-links {
+    gap: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .toolbar {
+    padding: 0 8px;
+  }
+
+  .brand img {
+    width: 36px;
+    height: 36px;
+  }
+
+  .nav-links a,
+  .user-btn,
+  .cart-btn {
+    width: 38px;
+    height: 38px;
+  }
+}

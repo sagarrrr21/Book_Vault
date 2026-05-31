@@ -1,0 +1,22 @@
+.welcome-snackbar-container {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.success-snackbar {
+  background-color: #4c89af;
+  color: #fff;
+  font-weight: 500;
+  padding: 14px 20px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.error-snackbar {
+  background-color: #f44336;
+  color: #fff;
+  font-weight: 500;
+  padding: 14px 20px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}

@@ -1,0 +1,86 @@
+.auth-container {
+  width: 100%;
+  max-width: 380px;
+  margin: 80px auto;
+  padding: 30px 25px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.auth-container h1 {
+  margin-bottom: 20px;
+  font-size: 24px;
+  color: #333;
+}
+
+.auth-container input {
+  width: 80%;
+  padding: 10px 12px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.auth-container input:focus {
+  border-color: #3f51b5;
+  box-shadow: 0 0 4px rgba(63, 81, 181, 0.3);
+}
+
+.auth-container p {
+  font-size: 12px;
+  color: #555;
+  text-align: left;
+  margin: 2px 0 5px;
+}
+
+.auth-container button {
+  width: 50%;
+  padding: 10px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 6px;
+  background: #3f51b5;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.auth-container button:hover {
+  background: #303f9f;
+}
+label {
+  display: block;
+  text-align: left;
+  margin-left: 30px;
+  margin-top: 10px;
+  font-weight: 350;
+}
+
+.auth-container button:disabled {
+  background: #9fa8da;
+  cursor: not-allowed;
+}
+
+.auth-container p:last-child {
+  margin-top: 15px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.auth-container a {
+  color: #3f51b5;
+  cursor: pointer;
+  font-weight: 500;
+  margin-left: 5px;
+}
+
+.auth-container a:hover {
+  text-decoration: underline;
+}
